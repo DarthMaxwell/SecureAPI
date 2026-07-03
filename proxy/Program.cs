@@ -14,15 +14,15 @@ builder.WebHost.ConfigureKestrel(options =>
 
 builder.Services.AddReverseProxy()
     .LoadFromConfig(builder.Configuration.GetSection("ReverseProxy"))
-    .AddTransforms<AllowListHeaderTransform>(); // Removes unused request headers
+    .AddTransforms<AllowListHeaderTransform>(); // Removes unused request headers (Logs valid and request headers)
 
 var app = builder.Build();
 
 //TODO authentication between api and proxy
+//Ratelimiter
 
-app.UseMiddleware<RequestLoggingMiddleware>();
-// TODO RateLimiter middleware
-// TODO Sanitize middleware
+// TODO Rejet anything that content-type is not json log it
+app.UseMiddleware<RequestLoggingMiddleware>(); // TODO log valid raw request
 app.MapReverseProxy();
 
 app.Run();
