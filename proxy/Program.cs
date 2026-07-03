@@ -22,6 +22,7 @@ var app = builder.Build();
 //Ratelimiter
 
 // TODO Rejet anything that content-type is not json log it
+app.UseSerilogRequestLogging();
 app.UseMiddleware<RequestLoggingMiddleware>(); // TODO log valid raw request
 app.MapReverseProxy();
 
