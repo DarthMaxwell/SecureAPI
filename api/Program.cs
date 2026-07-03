@@ -11,6 +11,11 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Host.UseSerilog((context, config) =>
     config.ReadFrom.Configuration(context.Configuration));
 
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.AddServerHeader = false; // Dosn't add server headers to response
+});
+
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
@@ -49,7 +54,6 @@ builder.Services.AddControllers();
 
 var app = builder.Build();
 
-app.UseSerilogRequestLogging();
 app.UseAuthentication();
 app.UseAuthorization();
 

@@ -23,7 +23,7 @@ var app = builder.Build();
 
 // TODO Rejet anything that content-type is not json log it
 app.UseSerilogRequestLogging();
-app.UseMiddleware<RequestLoggingMiddleware>(); // TODO log valid raw request
+app.UseMiddleware<CheckContentTypeMiddleware>(); // Regect if content-type is not json
 app.MapReverseProxy();
 
 app.Run();
