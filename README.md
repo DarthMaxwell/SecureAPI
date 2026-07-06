@@ -105,9 +105,6 @@ Exposes three endpoints:
 
    1. In the navbar, click **Settings**, then **API Keys**.
    2. Click **Add API Key** and fill it out. For example, for the Proxy's key:
-
-      ![Seq Add API Key form](docs/images/seq-api-key-example.png)
-
       - **Title**: a descriptive name, e.g. `Proxy`.
       - **Permissions**: `Ingest`.
       - **Minimum level**: `Information` (events below this level are discarded on arrival).
