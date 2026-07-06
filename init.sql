@@ -1,4 +1,4 @@
-/*SOMTHING BUT ALSO NOTHING*/
+/*SOMTHING BUT ALSO NOTHING
 -- Create the login user
 CREATE USER identity_app
     WITH PASSWORD 'REPLACE_WITH_STRONG_PASSWORD'
@@ -33,4 +33,4 @@ REVOKE ALL ON "AspNetRoles"      FROM identity_app;
 REVOKE ALL ON "AspNetUserRoles"  FROM identity_app;
 REVOKE ALL ON "AspNetRoleClaims" FROM identity_app;
 REVOKE ALL ON "AspNetUserLogins" FROM identity_app;
-REVOKE ALL ON "AspNetUserTokens" FROM identity_app;
+REVOKE ALL ON "AspNetUserTokens" FROM identity_app;*/
