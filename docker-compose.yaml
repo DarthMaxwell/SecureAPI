@@ -8,7 +8,7 @@ services:
     ports:
       - "5433:5432"
     volumes:
-      -  API_Logging_Database_data:/var/lib/postgresql
+      -  API_Logging_Database_data:/var/lib/postgresql/data
       - ./init.sql:/docker-entrypoint-initdb.d/init.sql
 
   seq:
@@ -16,10 +16,10 @@ services:
     environment:
       ACCEPT_EULA: Y
       SEQ_FIRSTRUN_ADMINPASSWORD: yourpassword
-      SEQ_FIRSTRUN_REQUIREAPIKEY: true
+      SEQ_FIRSTRUN_REQUIREAUTHENTICATIONFORHTTPINGESTION: "true"
     ports:
-      - "5341:5341"
-      - "8081:80"
+      - "5341:5341" # ingestion
+      - "8081:80" # web UI
     volumes:
       - seq_data:/data
 
